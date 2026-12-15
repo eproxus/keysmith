@@ -9,7 +9,7 @@ markdownlint-cli2 = "latest"
 shellcheck = "latest"
 shfmt = "latest"
 yamllint = "latest"
-"ubi:whatsapp/erlang-language-platform" = { version = "latest", exe = "elp" }
+"github:whatsapp/erlang-language-platform" = "latest"
 
 [tasks.format]
 description = "Format all code"
