@@ -1,5 +1,5 @@
 [tools]
-erlang = ["28", "27"]
+erlang = "29.1"
 rebar = "3.27.1"
 actionlint = "latest"
 gh = "latest"
@@ -9,7 +9,14 @@ markdownlint-cli2 = "latest"
 shellcheck = "latest"
 shfmt = "latest"
 yamllint = "latest"
-"github:whatsapp/erlang-language-platform" = "latest"
+
+[tools."github:whatsapp/erlang-language-platform"]
+version = "2026-12-14"
+asset_pattern = """\
+elp-{{ os() }}\
+-{% if arch() == 'x64' %}x86_64{% else %}aarch64{% endif %}\
+-*-otp-{{ get_env(name='MISE_ERLANG_VERSION', default='29.1') }}*.tar.gz\
+"""
 
 [tasks.format]
 description = "Format all code"

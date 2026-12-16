@@ -28,7 +28,8 @@ jobs:
 
     strategy:
       matrix:
-        erlang: ["27", "28"]
+        # Pinned to 29.1 because ELP 2026-12-14 has no builds for OTP 29.2.
+        erlang: ["27", "28", "29.1"]
 
     env:
       MISE_ERLANG_VERSION: ${{matrix.erlang}}
@@ -37,6 +38,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: jdx/mise-action@v5
+        with:
+          cache_key_prefix: mise-v1-erlang-${{ matrix.erlang }}
 
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
@@ -45,6 +48,8 @@ jobs:
             _build
             !_build/test/logs
           # yamllint disable-line rule:line-length
-          key: rebar3-${{runner.os}}_${{runner.arch}}-erlang-${{matrix.erlang}}-rebar-${{hashFiles('rebar.config', 'rebar.lock')}}
+          key: rebar3-${{runner.os}}_${{runner.arch}}-erlang-${{matrix.erlang}}-rebar-${{hashFiles('mise.toml', 'rebar.config', 'rebar.lock')}}
+          restore-keys: |
+            rebar3-${{runner.os}}_${{runner.arch}}-erlang-${{matrix.erlang}}-
 
       - run: mise run --output=keep-order verify:rebar verify:elp test
