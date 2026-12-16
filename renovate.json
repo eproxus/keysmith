@@ -1,12 +1,34 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["config:recommended", "group:allNonMajor"],
+    "extends": ["config:best-practices"],
     "configMigration": true,
+    "minimumReleaseAge": "14 days",
     "packageRules": [
         {
+            "matchUpdateTypes": ["minor", "patch", "digest"],
+            "automerge": true,
+            "automergeType": "pr",
+            "automergeStrategy": "squash",
+            "platformAutomerge": false
+        },
+        {
+            "description": "Digests have no release timestamp",
+            "matchUpdateTypes": ["digest"],
+            "minimumReleaseAge": null
+        },
+        {
             "matchManagers": ["github-actions"],
-            "groupName": "github-actions",
-            "matchUpdateTypes": ["minor", "patch"]
+            "semanticCommitType": "ci"
+        },
+        {
+            "matchManagers": ["mise"],
+            "semanticCommitType": "build"
+        },
+        {
+            "description": "Pin updates must not trigger a Hex release",
+            "matchDepNames": ["eqwalizer_support"],
+            "semanticCommitType": "build",
+            "schedule": ["* 0-3 1 * *"]
         }
     ]
 }
