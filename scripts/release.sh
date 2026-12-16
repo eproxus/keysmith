@@ -134,7 +134,8 @@ version=$(git-cliff --bumped-version --output=-)
 info "Release version: ${version}"
 
 # Check for existing tag
-git tag -l "${version}" | grep -q "^${version}$" && error "Tag ${version} already exists"
+existing_tag=$(git tag -l "${version}")
+[ -z "${existing_tag}" ] || error "Tag ${version} already exists"
 
 # Commit if changes exist
 if ! git diff-index --quiet HEAD --; then
