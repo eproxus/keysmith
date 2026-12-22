@@ -1,6 +1,6 @@
 [tools]
 erlang = "29.1.3"
-rebar = "3.28.0"
+rebar = "3.28.1"
 actionlint = "latest"
 gh = "latest"
 git-cliff = "latest"
